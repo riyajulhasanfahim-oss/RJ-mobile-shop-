@@ -1,0 +1,8 @@
+{
+  "name": "RJ Mobile Shop",
+  "description": "Premium mobile-first smartphone e-commerce storefront for RJ Mobile Shop featuring flagship iPhone, Samsung, Xiaomi, Vivo, Oppo, Realme devices and accessories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
