@@ -23,6 +23,7 @@ import {
   PRODUCTS as SEED_PRODUCTS,
   PRODUCT_IMAGE_BY_ID,
   STANDARD_DELIVERY_FEE,
+  buildSamePhoneGallery,
 } from '../data/catalog';
 import { OperationType, db, handleFirestoreError } from '../lib/firebase';
 import { slugifyId } from '../lib/imageUtils';
@@ -349,11 +350,20 @@ function mapDocToProduct(data: Record<string, unknown>, docId: string): Product 
     : rawImage || IMAGES.heroFlagships;
 
   const rawGallery = Array.isArray(data.gallery) ? (data.gallery as Product['gallery']) : [];
-  const resolvedGallery = shouldUpgradeLegacySeedImage
-    ? rawGallery.map((g, idx) =>
-        idx === 0 || g.image === rawImage ? { ...g, image: dedicatedSeedImage } : g
-      )
-    : rawGallery;
+  // Keep admin-uploaded custom images if present; otherwise enforce strictly 3 views of this exact phone
+  const customUploadedSlides = rawGallery.filter(
+    (g) =>
+      g &&
+      typeof g.image === 'string' &&
+      g.image.trim().length > 0 &&
+      !g.image.startsWith('/src/assets/images/') &&
+      !g.image.startsWith('/assets/phones/')
+  );
+
+  const resolvedGallery: Product['gallery'] =
+    customUploadedSlides.length >= 2
+      ? customUploadedSlides.slice(0, 3)
+      : buildSamePhoneGallery(id, resolvedImage);
 
   return {
     id,

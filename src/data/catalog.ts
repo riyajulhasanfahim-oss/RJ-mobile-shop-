@@ -1636,22 +1636,41 @@ const RAW_PRODUCTS: Product[] = [
   ...buildExtraBrandPhones(IMAGES),
 ];
 
-export const PRODUCTS: Product[] = RAW_PRODUCTS.map((product) => {
-  const dedicatedImage = PRODUCT_IMAGE_BY_ID[product.id];
-  if (!dedicatedImage) return product;
-  const updatedGallery =
-    product.gallery && product.gallery.length > 0
-      ? product.gallery.map((item, idx) =>
-          idx === 0 || item.image === product.image
-            ? { ...item, image: dedicatedImage }
-            : item
-        )
-      : [{ id: `${product.id}-1`, image: dedicatedImage, label: `${product.name} Studio` }];
+export function buildSamePhoneGallery(
+  productId: string,
+  image: string
+): Product['gallery'] {
+  return [
+    {
+      id: `${productId}-view-1`,
+      image,
+      label: 'Front & Back Studio',
+      objectPosition: 'object-center',
+      scaleClass: '',
+    },
+    {
+      id: `${productId}-view-2`,
+      image,
+      label: 'Display Focus',
+      objectPosition: 'object-left',
+      scaleClass: 'scale-125',
+    },
+    {
+      id: `${productId}-view-3`,
+      image,
+      label: 'Camera & Rear Detail',
+      objectPosition: 'object-right',
+      scaleClass: 'scale-125',
+    },
+  ];
+}
 
+export const PRODUCTS: Product[] = RAW_PRODUCTS.map((product) => {
+  const dedicatedImage = PRODUCT_IMAGE_BY_ID[product.id] || product.image;
   return {
     ...product,
     image: dedicatedImage,
-    gallery: updatedGallery,
+    gallery: buildSamePhoneGallery(product.id, dedicatedImage),
   };
 });
 

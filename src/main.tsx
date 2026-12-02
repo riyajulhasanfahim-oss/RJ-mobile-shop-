@@ -1,8 +1,12 @@
 import { createRoot } from 'react-dom/client';
+import { registerSW } from 'virtual:pwa-register';
 import App from './App.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import { AuthProvider } from './context/AuthContext.tsx';
 import './index.css';
+
+// Register PWA service worker for installability and offline asset caching
+registerSW({ immediate: true });
 
 createRoot(document.getElementById('root')!).render(
   <ErrorBoundary>

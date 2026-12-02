@@ -13,6 +13,7 @@ import { CheckoutView } from './components/CheckoutView';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HomeView } from './components/HomeView';
+import { InstallAppBanner } from './components/InstallAppBanner';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { OrderTrackingView } from './components/OrderTrackingView';
 import { ProductDetailsView } from './components/ProductDetailsView';
@@ -655,6 +656,13 @@ export default function App() {
         onNavigate={navigateTo}
         onSelectCategory={handleSelectCategory}
         onOpenOffers={handleOpenOffers}
+      />
+
+      <InstallAppBanner
+        logoUrl={siteSettings.logoUrl}
+        storeName={siteSettings.storeName}
+        hidden={cartOpen || activeTab === 'checkout'}
+        onInstalled={() => showToast(`${siteSettings.storeName || 'RJ Mobile Shop'} installed!`)}
       />
 
       <MobileBottomNav

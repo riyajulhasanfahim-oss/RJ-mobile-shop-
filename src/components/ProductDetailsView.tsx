@@ -11,7 +11,11 @@ import {
   Star,
   Truck,
 } from 'lucide-react';
-import { FREE_DELIVERY_THRESHOLD, formatBDT } from '../data/catalog';
+import {
+  FREE_DELIVERY_THRESHOLD,
+  buildSamePhoneGallery,
+  formatBDT,
+} from '../data/catalog';
 import { CategoryId, Product, SiteSettings } from '../types/store';
 import { ProductCard } from './ProductCard';
 import { SafeImage } from './SafeImage';
@@ -72,7 +76,12 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [product.id]);
 
-  const activeSlide = product.gallery[selectedSlideIdx] || product.gallery[0];
+  const gallerySlides =
+    product.gallery && product.gallery.length === 3
+      ? product.gallery
+      : buildSamePhoneGallery(product.id, product.image);
+
+  const activeSlide = gallerySlides[selectedSlideIdx] || gallerySlides[0];
   const activeColor = product.colors[selectedColorIdx] || product.colors[0];
   const activeStorage = product.storageOptions[selectedStorageIdx] || product.storageOptions[0];
 
@@ -143,9 +152,9 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
             </span>
           </div>
 
-          {/* Thumbnail Selector */}
-          <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
-            {product.gallery.map((slide, idx) => (
+          {/* 3-Image Same-Phone Thumbnail Selector */}
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+            {gallerySlides.map((slide, idx) => (
               <button
                 key={slide.id}
                 type="button"
@@ -160,7 +169,7 @@ export const ProductDetailsView: React.FC<ProductDetailsViewProps> = ({
               >
                 <SafeImage
                   src={slide.image}
-                  alt={slide.label}
+                  alt={`${product.name} — ${slide.label}`}
                   className={`w-full h-full object-cover ${slide.objectPosition || 'object-center'} ${
                     slide.scaleClass || ''
                   }`}
